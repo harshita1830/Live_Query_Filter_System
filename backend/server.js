@@ -16,13 +16,15 @@ mongoose
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
 
-// Routes
-const liveQueryRoutes = require("./routes/liveQuery"); // Change this if your route file has a different name
-app.use("/api", liveQueryRoutes);
+// Import Routes
+const itemRoutes = require("./routes/itemRoutes");
+
+// API Routes
+app.use("/api/items", itemRoutes);
 
 // Home Route
 app.get("/", (req, res) => {
-  res.send("Live Query Filter System API is running successfully!");
+  res.send("Live Query Filter System API is Running Successfully!");
 });
 
 // Port

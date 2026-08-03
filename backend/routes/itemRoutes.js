@@ -2,27 +2,24 @@ const express = require("express");
 const router = express.Router();
 const Item = require("../models/Item");
 
+// Get all items
 router.get("/", async (req, res) => {
   try {
-    const { search = "", category = "", page = 1, limit = 5 } = req.query;
-
-    const query = {};
-
-    if (search) {
-      query.name = { $regex: search, $options: "i" };
-    }
-
-    if (category) {
-      query.category = category;
-    }
-
-    const items = await Item.find(query)
-      .skip((page - 1) * limit)
-      .limit(Number(limit));
-
+    const items = await Item.find();
     res.json(items);
   } catch (err) {
     res.status(500).json({ message: err.message });
+  }
+});
+
+// Add new item
+router.post("/", async (req, res) => {
+  try {
+    const item = new Item(req.body);
+    const savedItem = await item.save();
+    res.status(201).json(savedItem);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
   }
 });
 
